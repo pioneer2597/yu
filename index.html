@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noretsoret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4f6f9;
+  color: #222;
+  padding-top: 90px;
+}
+
+section {
+  padding: 100px 20px;
+  scroll-margin-top: 100px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #f61c1c;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #555;
+  max-width: 580px;
+  margin: 0 auto 36px;
+  font-size: 15px;
+}
+
+/* ================= NAVBAR ================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgb(229, 84, 84);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  z-index: 1000;
+}
+
+header img {
+  height: auto;
+  max-height: 56px;
+  display: block;
+}
+
+.top-navbar {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.top-navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.top-navbar a:hover {
+  color: #ffd700;
+}
+
+/* Desktop dropdowns */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #333131;
+  min-width: 170px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.dropdown-content a {
+  color: #fff;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #042152;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: flex;
+}
+
+@media (max-width: 900px) {
+  .top-navbar {
+    display: none;
+  }
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #fff;
+  background: none;
+  border: none;
+}
+
+.menu-icon h3 {
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.menu-icon span {
+  display: block;
+  width: 30px;
+  height: 3px;
+  background: #fff;
+}
+
+/* ================= SIDE MENU ================= */
+nav {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 240px;
+  height: 100%;
+  background: #4a4848;
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  transition: right 0.3s ease;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 1100;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+nav.active {
+  right: 0;
+}
+
+.menu-header {
+  color: #fff;
+  padding: 20px 25px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 25px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background: #042152;
+}
+
+nav .sub-links {
+  display: none;
+  flex-direction: column;
+  padding-left: 16px;
+}
+
+nav .sub-links.open {
+  display: flex;
+}
+
+nav .sub-links a {
+  padding: 10px 25px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+  color: #fff;
+  font-size: 18px;
+  max-width: 650px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-cta-wrapper {
+  margin-top: 24px;
+}
+
+.hero .learn-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: rgb(224, 50, 50);
+  color: #faf8f8;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero .learn-btn:hover {
+  background: rgb(196, 36, 36);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  section {
+    padding: 70px 20px;
+  }
+}
+
+/* ================= REGISTRATION FORM ================= */
+form {
+  max-width: 620px;
+  margin: auto;
+  background: #fff;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #c7b1b1;
+  font-size: 15px;
+  background: #fff;
+  color: #222;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1e3c72;
+  box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+@media (max-width: 600px) {
+  form {
+    padding: 22px 18px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+.submit-btn {
+  background: #1e3c72;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #152b54;
+}
+
+.form-status {
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #155724;
+  text-align: center;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #060c16;
+  color: #fff;
+  padding: 40px 20px 20px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+  gap: 30px;
+}
+
+.footer-box {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-box h3 {
+  margin-bottom: 12px;
+  margin-top: 16px;
+  color: #ffd700;
+}
+
+.footer-box h3:first-child {
+  margin-top: 0;
+}
+
+.footer-box p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.footer-box a {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+.footer-box a:hover {
+  text-decoration: underline;
+}
+
+.footer-box iframe {
+  width: 100%;
+  height: 200px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="images/hey.png" alt="Noretsoret Logo">
+  </a>
+
+  <div class="top-navbar">
+    <a href="index.html">Home</a>
+
+    <div class="dropdown">
+      <a href="#introduction">About Us ▾</a>
+      <div class="dropdown-content">
+        <a href="#introduction">Introduction</a>
+        <a href="history.html">Our History</a>
+        <a href="membership.html">Membership</a>
+        <a href="fellowship.html">Fellowships</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="nase#">Leadership ▾</a>
+      <div class="dropdown-content">
+        <a href="nasec#">Executive</a>
+        <a href="#footer-about">Mission &amp; Vision</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="videos.html">Media ▾</a>
+      <div class="dropdown-content">
+        <a href="videos.html">Videos</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="open.html">Gallery</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="events.html">Resources ▾</a>
+      <div class="dropdown-content">
+        <a href="search.html">Lyrics</a>
+      </div>
+    </div>
+
+    <a href="#register">Register</a>
+  </div>
+
+  <button type="button" class="menu-icon" onclick="toggleMenu(event)" aria-label="Toggle menu" aria-expanded="false" aria-controls="sideMenu">
+    <h3>MENU</h3>
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<nav id="sideMenu" aria-label="Mobile Navigation">
+  <div class="menu-header">MENU</div>
+
+  <a href="index.html">Home</a>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">About Us ▾</a>
+  <div class="sub-links">
+    <a href="#introduction">Introduction</a>
+    <a href="history.html">Our History</a>
+    <a href="membership.html">Membership</a>
+    <a href="fellowship.html">Fellowships</a>
+  </div>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">Leadership ▾</a>
+  <div class="sub-links">
+    <a href="nasec.html">Executive</a>
+    <a href="#footer-about">Mission &amp; Vision</a>
+  </div>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">Media ▾</a>
+  <div class="sub-links">
+    <a href="videos.html">Videos</a>
+    <a href="podcast.html">Podcast</a>
+    <a href="open.html">Gallery</a>
+  </div>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">Resources ▾</a>
+  <div class="sub-links">
+    <a href="search.html">Lyrics</a>
+  </div>
+
+  <a href="#register">Register</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="images/30.jpeg" alt="Noretsoret campus fellowship gathering" class="hero-bg">
+
+  <h1 data-aos="fade-up">Welcome to NORETSORET</h1>
+  <p data-aos="fade-up" data-aos-delay="200">
+    Empowering students. Building leaders. Creating impact.
+  </p>
+
+  <div class="hero-cta-wrapper">
+    <a href="emrace.html" class="learn-btn" data-aos="fade-up" data-aos-delay="400">
+      Learn more....
+    </a>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="introduction">
+  <div class="container">
+    <h2 data-aos="fade-up">INTRODUCTION</h2>
+    <p data-aos="fade-up" data-aos-delay="200" style="text-align:center;">
+      Noretsoret is a student-led union dedicated to empowering students, developing leadership skills, and creating positive community impact.
+    </p>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section id="register">
+  <div class="container">
+    <h2 data-aos="fade-up">Member Registration</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+      Join the Noretsoret family at the University of Nairobi. Fill in your details below to register as a member.
+    </p>
+
+    <form id="registrationForm" data-aos="fade-up" data-aos-delay="200">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Jane Chepkoech" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regNumber">Student Reg. Number *</label>
+          <input type="text" id="regNumber" name="regNumber" placeholder="e.g. F17/1234/2025" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number (WhatsApp) *</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 0712345678" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="campus">Campus *</label>
+          <select id="campus" name="campus" required>
+            <option value="" disabled selected>Select your campus</option>
+            <option value="Main Campus (CBD)">Main Campus (CBD)</option>
+            <option value="Chiromo Campus">Chiromo Campus</option>
+            <option value="Kikuyu Campus">Kikuyu Campus</option>
+            <option value="Upper Kabete Campus">Upper Kabete Campus</option>
+            <option value="Lower Kabete Campus">Lower Kabete Campus</option>
+            <option value="Parklands Campus">Parklands Campus</option>
+            <option value="Kenya Science Campus">Kenya Science Campus</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="yearOfStudy">Year of Study *</label>
+          <select id="yearOfStudy" name="yearOfStudy" required>
+            <option value="" disabled selected>Select year</option>
+            <option value="Year 1">Year 1</option>
+            <option value="Year 2">Year 2</option>
+            <option value="Year 3">Year 3</option>
+            <option value="Year 4">Year 4</option>
+            <option value="Year 5+">Year 5+</option>
+            <option value="Postgraduate">Postgraduate</option>
+            <option value="Associate">Associate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="course">Course / Programme *</label>
+          <input type="text" id="course" name="course" placeholder="e.g. BSc. Civil Engineering" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ministry">Ministry / Area of Interest</label>
+          <select id="ministry" name="ministry">
+            <option value="General Membership" selected>General Membership</option>
+            <option value="Praise & Worship / Choir">Praise &amp; Worship / Choir</option>
+            <option value="Missions & Evangelism">Missions &amp; Evangelism</option>
+            <option value="Bible Study & Discipleship">Bible Study &amp; Discipleship</option>
+            <option value="Media & Technical">Media &amp; Technical</option>
+            <option value="Hospitality & Welfare">Hospitality &amp; Welfare</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Additional Notes / Prayer Request (Optional)</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Anything else you would like us to know..."></textarea>
+      </div>
+
+      <button class="submit-btn" type="submit">Complete Registration</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-box" id="footer-about">
+      <h3>About Us</h3>
+      <p>
+        Noretsoret is a student-led union at the University of Nairobi dedicated to
+        empowering students, developing leadership skills, and spreading the word of God
+        within and beyond the campus.
+      </p>
+      <h3>Mission</h3>
+      <p>To disciple members and reach the whole world with the word of God.</p>
+      <h3>Vision</h3>
+      <p>To be ambassadors and witnesses of Christ sharing the light of salvation in and out of campus.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Our Campuses</h3>
+      <p>Main Campus (CBD)</p>
+      <p>Chiromo Campus</p>
+      <p>Kikuyu Campus</p>
+      <p>Upper Kabete Campus</p>
+      <p>Lower Kabete Campus</p>
+      <p>Parklands Campus</p>
+      <p>Kenya Science Campus</p>
+
+      <iframe
+        src="https://www.google.com/maps?q=University%20of%20Nairobi&output=embed"
+        title="University of Nairobi Map"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Telephone: <a href="tel:0768046206">0768046206</a>, <a href="tel:0717495802">0717495802</a></p>
+      <p>Email: <a href="mailto:uonnoretsoret@gmail.com">uonnoretsoret@gmail.com</a></p>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">
+    © <span id="year"></span> Noretsoret | Designed by Onesmus Kipngetich
+  </p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ once: false });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const sideMenu = document.getElementById("sideMenu");
+const menuIcon = document.querySelector(".menu-icon");
+
+function setMenuOpen(isOpen) {
+  sideMenu.classList.toggle("active", isOpen);
+  menuIcon.setAttribute("aria-expanded", String(isOpen));
+}
+
+function toggleMenu(event) {
+  event.stopPropagation();
+  const isOpen = !sideMenu.classList.contains("active");
+  setMenuOpen(isOpen);
+}
+
+sideMenu.addEventListener("click", function (event) {
+  event.stopPropagation();
+});
+
+document.addEventListener("click", function (event) {
+  if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+  }
+});
+
+document.querySelectorAll(".menu-toggle").forEach(function (item) {
+  item.addEventListener("click", function (e) {
+    e.preventDefault();
+    const subLinks = this.nextElementSibling;
+    const isOpen = subLinks.classList.contains("open");
+
+    document.querySelectorAll("nav .sub-links").forEach(function (sl) {
+      sl.classList.remove("open");
+      if (sl.previousElementSibling && sl.previousElementSibling.classList.contains("menu-toggle")) {
+        sl.previousElementSibling.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    if (!isOpen) {
+      subLinks.classList.add("open");
+      this.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+const registrationForm = document.getElementById("registrationForm");
+const formStatus = registrationForm.querySelector(".form-status");
+
+registrationForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = document.getElementById("fullName").value.trim();
+  const campus = document.getElementById("campus").value;
+  formStatus.textContent = `Welcome to Noretsoret, ${name}! Your registration for ${campus} has been received.`;
+  this.reset();
+});
+</script>
+
+</body>
+</html>
